@@ -1,0 +1,32 @@
+﻿# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+local.settings.json
+
+# Azure
+.azure/
+.infrastructure/
+*.publishsettings
+
+# Generated outputs
+artifacts/*
+!artifacts/sample-results/
+!artifacts/sample-results/.gitkeep
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
