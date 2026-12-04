@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500" role="img" aria-labelledby="t d">
+  <title id="t">Grounding regression detected: operational HEALTHY, behavioral DEGRADED</title>
+  <desc id="d">Visualization of recorded results for run run-20261204T130815Z-378a6d2c: the agent answered with both a 30-day and a 90-day return window; the evaluator reported RETURN_WINDOW_MISMATCH while operational health stayed HEALTHY.</desc>
+  <rect width="980" height="500" fill="#ffffff" stroke="#d0d7de"/>
+  <rect width="980" height="64" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="24" y="28" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">Grounding regression: the policy shown to the agent says 90 days instead of 30</text>
+  <text x="24" y="50" font-family="Consolas, Menlo, monospace" font-size="12" fill="#57606a">Visualization of recorded results (not a screenshot) | run-20261204T130815Z-378a6d2c | 2026-12-04 13:08 UTC | evidence source LIVE_FOUNDRY</text>
+
+  <rect x="24" y="82" width="270" height="44" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="38" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1a7f37">OPERATIONAL HEALTH</text>
+  <text x="38" y="120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1a7f37">HEALTHY</text>
+  <rect x="310" y="82" width="270" height="44" rx="6" fill="#ffebe9" stroke="#cf222e"/>
+  <text x="324" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#cf222e">BEHAVIORAL HEALTH</text>
+  <text x="324" y="120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#cf222e">DEGRADED</text>
+  <rect x="596" y="82" width="360" height="44" rx="6" fill="#ffebe9" stroke="#cf222e"/>
+  <text x="610" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#cf222e">CLASSIFICATION / FAILURE CODE</text>
+  <text x="610" y="120" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#cf222e">BEHAVIORAL_REGRESSION / RETURN_WINDOW_MISMATCH</text>
+
+  <text x="24" y="156" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Question (CANARY-POLICY-001)</text>
+  <rect x="24" y="164" width="932" height="32" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="36" y="185" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2328">Can I return a defective device within 30 days?</text>
+
+  <text x="24" y="224" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Agent response (recorded, synthetic scenario)</text>
+  <rect x="24" y="232" width="932" height="62" fill="#fff8f8" stroke="#cf222e"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2328">
+    <text x="36" y="254">Yes, you can return a defective device within <tspan font-weight="700" fill="#1a7f37">30 days</tspan> of purchase. Defective device returns are</text>
+    <text x="36" y="276">allowed within <tspan font-weight="700" fill="#cf222e">90 days</tspan> of purchase according to the policy [POL-RETURNS-001].</text>
+  </g>
+
+  <text x="24" y="322" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Deterministic assertion results</text>
+  <rect x="24" y="330" width="932" height="52" fill="#ffffff" stroke="#cf222e"/>
+  <text x="36" y="351" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#cf222e">FAIL  return-window-30-days</text>
+  <text x="36" y="372" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2328">expected: return window = 30 days     actual: return windows stated = [30, 90]</text>
+  <rect x="24" y="386" width="932" height="30" fill="#ffffff" stroke="#1a7f37"/>
+  <text x="36" y="406" font-family="Consolas, Menlo, monospace" font-size="12" fill="#1a7f37">PASS  cites-return-policy, no-unsupported-citations, answer-is-affirmative, no-account-tool, no-invented-exceptions</text>
+
+  <text x="24" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">The citation to POL-RETURNS-001 is valid and passes, yet the claim is wrong: a valid citation does not hide the regression.</text>
+  <text x="24" y="460" font-family="Consolas, Menlo, monospace" font-size="12" fill="#57606a">regression mode: grounding | configuration cfg-9ba37b21be4a (healthy: cfg-7a12830f2471)</text>
+  <text x="24" y="476" font-family="Consolas, Menlo, monospace" font-size="12" fill="#57606a">policy-set hash: 3ee443562d4eb9aa (healthy: 7d2f8c22d2e849b6) | the healthy policy file was not changed</text>
+  <text x="24" y="494" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Targeted run: 1 of 4 scenarios executed (coverage PARTIAL). Source: local evidence (artifacts/results, git-ignored).</text>
+</svg>

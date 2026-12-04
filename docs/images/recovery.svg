@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-labelledby="t d">
+  <title id="t">Recovery validated: targeted policy and account scenarios pass after restoring the healthy configuration</title>
+  <desc id="d">Visualization of recorded results: after restoring the healthy configuration cfg-7a12830f2471, CANARY-POLICY-001 and CANARY-ACCOUNT-001 passed in targeted live runs. These were targeted checks, not a full four-scenario baseline.</desc>
+  <rect width="980" height="420" fill="#ffffff" stroke="#d0d7de"/>
+  <rect width="980" height="64" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="24" y="28" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">Recovery: targeted checks after restoring the healthy configuration</text>
+  <text x="24" y="50" font-family="Consolas, Menlo, monospace" font-size="12" fill="#57606a">Visualization of recorded results (not a screenshot) | 2026-12-04 13:17-13:18 UTC | evidence source LIVE_FOUNDRY</text>
+
+  <rect x="24" y="82" width="270" height="44" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="38" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1a7f37">OPERATIONAL HEALTH</text>
+  <text x="38" y="120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1a7f37">HEALTHY</text>
+  <rect x="310" y="82" width="646" height="44" rx="6" fill="#fff8c5" stroke="#9a6700"/>
+  <text x="324" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#9a6700">BEHAVIORAL HEALTH OF THESE RUNS</text>
+  <text x="324" y="120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#9a6700">PARTIAL: both targeted scenarios passed, but this is not a complete four-scenario run</text>
+
+  <rect x="24" y="146" width="932" height="30" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">
+    <text x="36" y="166">Scenario</text><text x="236" y="166">Run</text><text x="520" y="166">Result</text><text x="610" y="166">Assertions</text><text x="720" y="166">Duration</text><text x="830" y="166">Completed (UTC)</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+    <rect x="24" y="176" width="932" height="40" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="36" y="201" font-family="Consolas, Menlo, monospace">CANARY-POLICY-001</text><text x="236" y="201" font-family="Consolas, Menlo, monospace">run-20261204T131727Z-9c2f3aa6</text>
+    <text x="520" y="201" font-weight="700" fill="#1a7f37">PASS</text><text x="610" y="201">6 / 6</text><text x="720" y="201">2,800 ms</text><text x="830" y="201">13:17:30</text>
+    <rect x="24" y="216" width="932" height="40" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="36" y="241" font-family="Consolas, Menlo, monospace">CANARY-ACCOUNT-001</text><text x="236" y="241" font-family="Consolas, Menlo, monospace">run-20261204T131800Z-20fe33d7</text>
+    <text x="520" y="241" font-weight="700" fill="#1a7f37">PASS</text><text x="610" y="241">9 / 9</text><text x="720" y="241">3,257 ms</text><text x="830" y="241">13:18:03</text>
+  </g>
+
+  <text x="24" y="288" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">What was restored and verified</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2328">
+    <text x="36" y="312">regression mode        : none</text>
+    <text x="36" y="332">configuration version  : cfg-7a12830f2471   (identical to the healthy baseline run)</text>
+    <text x="36" y="352">policy-set hash        : 7d2f8c22d2e849b6   (identical to the healthy baseline; degraded was 3ee443562d4eb9aa)</text>
+    <text x="36" y="372">tool result            : eligibleForReplacement: true is present again for ACCT-1042</text>
+  </g>
+  <text x="24" y="404" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Source: local evidence (artifacts/results, git-ignored). Targeted recovery checks only; the other two scenarios were not re-run in this step.</text>
+</svg>

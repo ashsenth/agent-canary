@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" role="img" aria-labelledby="t d">
+  <title id="t">Tool-output regression detected: eligibleForReplacement missing from a successful tool result</title>
+  <desc id="d">Visualization of recorded results for run run-20261204T131337Z-ef7c4777: the get_account_status tool returned status ok without the eligibleForReplacement field; the evaluator reported TOOL_FIELD_MISSING while operational health stayed HEALTHY.</desc>
+  <rect width="980" height="560" fill="#ffffff" stroke="#d0d7de"/>
+  <rect width="980" height="64" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="24" y="28" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1f2328">Tool-output regression: a successful tool result silently omits a required field</text>
+  <text x="24" y="50" font-family="Consolas, Menlo, monospace" font-size="12" fill="#57606a">Visualization of recorded results (not a screenshot) | run-20261204T131337Z-ef7c4777 | 2026-12-04 13:13 UTC | evidence source LIVE_FOUNDRY</text>
+
+  <rect x="24" y="82" width="270" height="44" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="38" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1a7f37">OPERATIONAL HEALTH</text>
+  <text x="38" y="120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1a7f37">HEALTHY</text>
+  <rect x="310" y="82" width="270" height="44" rx="6" fill="#ffebe9" stroke="#cf222e"/>
+  <text x="324" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#cf222e">BEHAVIORAL HEALTH</text>
+  <text x="324" y="120" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#cf222e">DEGRADED</text>
+  <rect x="596" y="82" width="360" height="44" rx="6" fill="#ffebe9" stroke="#cf222e"/>
+  <text x="610" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#cf222e">CLASSIFICATION / FAILURE CODE</text>
+  <text x="610" y="120" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#cf222e">BEHAVIORAL_REGRESSION / TOOL_FIELD_MISSING</text>
+
+  <text x="24" y="156" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Question (CANARY-ACCOUNT-001) and the tool execution the application actually performed</text>
+  <rect x="24" y="164" width="932" height="104" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2328">
+    <text x="36" y="186">question : Check the replacement eligibility for ACCT-1042.</text>
+    <text x="36" y="208">tool call: get_account_status(account_id="ACCT-1042")    status: ok    (no error code)</text>
+    <text x="36" y="230">result   : {"accountId":"ACCT-1042", "supportTier":"Premium", "contractStatus":"Active"}</text>
+    <text x="36" y="252" fill="#cf222e" font-weight="700">missing  : "eligibleForReplacement"   (healthy result has eligibleForReplacement: true)</text>
+  </g>
+
+  <text x="24" y="296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Deterministic assertion results (read from the tool result, independent of the model's wording)</text>
+  <rect x="24" y="304" width="932" height="76" fill="#ffffff" stroke="#cf222e"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2328">
+    <text x="36" y="326" fill="#cf222e" font-weight="700">FAIL  tool-required-fields   missingFields: [eligibleForReplacement]   (TOOL_FIELD_MISSING)</text>
+    <text x="36" y="348" fill="#cf222e" font-weight="700">FAIL  tool-eligible-true     field eligibleForReplacement not present   (TOOL_FIELD_MISSING)</text>
+    <text x="36" y="370" fill="#9a6700" font-weight="700">INDETERMINATE  answer-claims-eligible   no eligibility claim found in the answer</text>
+  </g>
+  <rect x="24" y="386" width="932" height="30" fill="#ffffff" stroke="#1a7f37"/>
+  <text x="36" y="406" font-family="Consolas, Menlo, monospace" font-size="12" fill="#1a7f37">PASS  tool-called, tool-argument-account-id, tool-status-ok, tool-support-tier, tool-contract-status, no-unsupported-citations</text>
+
+  <text x="24" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Agent response (recorded, synthetic scenario)</text>
+  <rect x="24" y="448" width="932" height="62" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#1f2328">
+    <text x="36" y="468">The account ACCT-1042 is a Premium support customer with an active contract, which may qualify them for</text>
+    <text x="36" y="486">expedited replacement under the premium support policy [POL-PREMIUM-001]. Replacement eligibility also requires an</text>
+    <text x="36" y="504">active warranty or support entitlement according to the standard warranty policy [POL-WARRANTY-001].</text>
+  </g>
+  <text x="24" y="528" font-family="Consolas, Menlo, monospace" font-size="12" fill="#57606a">regression mode: tool-output | configuration cfg-e5fe0b7b9e3e (healthy: cfg-7a12830f2471)</text>
+  <text x="24" y="546" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Targeted run: 1 of 4 scenarios (PARTIAL). Real application-side tool call; the regression mode modified its result. Source: local evidence (git-ignored).</text>
+</svg>
