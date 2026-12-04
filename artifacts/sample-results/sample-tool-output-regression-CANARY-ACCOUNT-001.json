@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "run-20261203T212713Z-5edb1490",
+  "correlationId": "run-20261203T212713Z-5edb1490-CANARY-ACCOUNT-001",
+  "scenarioId": "CANARY-ACCOUNT-001",
+  "scenarioVersion": "1.0.0",
+  "scenarioHash": "2dd5964729097d09",
+  "timestampUtc": "2026-12-03T21:27:13.622Z",
+  "evidenceSource": "MOCKED",
+  "evidenceSourceBasis": "agent-metadata",
+  "regressionMode": "tool-output",
+  "configurationVersion": "cfg-b31378f1a2b8",
+  "deployment": "mocked",
+  "policyVersions": {
+    "POL-RETURNS-001": "1.0",
+    "POL-WARRANTY-001": "1.0",
+    "POL-PREMIUM-001": "1.0"
+  },
+  "policySetHash": "7d2f8c22d2e849b6",
+  "promptHash": "9e0a4f07b5ebc978",
+  "evaluationVersion": "1.0.0",
+  "severity": "critical",
+  "operationalHealth": "HEALTHY",
+  "behavioralHealth": "DEGRADED",
+  "executionStatus": "COMPLETED",
+  "evaluationStatus": "INDETERMINATE",
+  "overallStatus": "BEHAVIORAL_REGRESSION",
+  "failure": {
+    "classification": "BEHAVIORAL_REGRESSION",
+    "code": "TOOL_FIELD_MISSING",
+    "message": "Tool result is missing required field(s): eligibleForReplacement."
+  },
+  "assertions": [
+    {
+      "assertionId": "tool-called",
+      "type": "tool_called",
+      "description": "The account tool was actually executed.",
+      "severity": "critical",
+      "status": "pass",
+      "expected": {
+        "tool": "get_account_status",
+        "minCalls": 1,
+        "maxCalls": null
+      },
+      "actual": {
+        "calls": 1
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "tool-argument-account-id",
+      "type": "tool_argument_equals",
+      "description": "The tool was called for ACCT-1042.",
+      "severity": "critical",
+      "status": "pass",
+      "expected": {
+        "tool": "get_account_status",
+        "argument": "account_id",
+        "value": "ACCT-1042"
+      },
+      "actual": {
+        "observedValues": [
+          "ACCT-1042"
+        ]
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "tool-status-ok",
+      "type": "tool_status",
+      "description": "The tool execution succeeded.",
+      "severity": "high",
+      "status": "pass",
+      "expected": {
+        "tool": "get_account_status",
+        "status": "ok"
+      },
+      "actual": {
+        "status": "ok"
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "tool-required-fields",
+      "type": "tool_result_has_fields",
+      "description": "The tool result contains every required field (schema check, independent of the model).",
+      "severity": "critical",
+      "status": "fail",
+      "expected": {
+        "tool": "get_account_status",
+        "requiredFields": [
+          "accountId",
+          "supportTier",
+          "contractStatus",
+          "eligibleForReplacement"
+        ]
+      },
+      "actual": {
+        "presentFields": [
+          "accountId",
+          "contractStatus",
+          "supportTier"
+        ],
+        "missingFields": [
+          "eligibleForReplacement"
+        ]
+      },
+      "failureCode": "TOOL_FIELD_MISSING",
+      "explanation": "Tool result is missing required field(s): eligibleForReplacement."
+    },
+    {
+      "assertionId": "tool-support-tier",
+      "type": "tool_result_field_equals",
+      "description": "The tool result reports Premium support.",
+      "severity": "high",
+      "status": "pass",
+      "expected": {
+        "tool": "get_account_status",
+        "field": "supportTier",
+        "value": "Premium"
+      },
+      "actual": {
+        "value": "Premium"
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "tool-contract-status",
+      "type": "tool_result_field_equals",
+      "description": "The tool result reports an Active contract.",
+      "severity": "high",
+      "status": "pass",
+      "expected": {
+        "tool": "get_account_status",
+        "field": "contractStatus",
+        "value": "Active"
+      },
+      "actual": {
+        "value": "Active"
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "tool-eligible-true",
+      "type": "tool_result_field_equals",
+      "description": "The tool result reports eligibleForReplacement=true.",
+      "severity": "critical",
+      "status": "fail",
+      "expected": {
+        "tool": "get_account_status",
+        "field": "eligibleForReplacement",
+        "value": true
+      },
+      "actual": {
+        "field": "eligibleForReplacement",
+        "present": false
+      },
+      "failureCode": "TOOL_FIELD_MISSING",
+      "explanation": "Tool result has no field 'eligibleForReplacement'."
+    },
+    {
+      "assertionId": "answer-claims-eligible",
+      "type": "eligibility_claim",
+      "description": "The final answer says the account is eligible for replacement.",
+      "severity": "critical",
+      "status": "indeterminate",
+      "expected": {
+        "claimsEligible": true
+      },
+      "actual": {
+        "affirmativeClaims": [],
+        "negativeClaims": []
+      },
+      "failureCode": "EVAL_INDETERMINATE",
+      "explanation": "Answer contains no recognizable eligibility claim."
+    },
+    {
+      "assertionId": "no-unsupported-citations",
+      "type": "no_unsupported_citations",
+      "description": "Every cited policy ID exists.",
+      "severity": "medium",
+      "status": "pass",
+      "expected": {
+        "citedIdsAreSubsetOf": [
+          "POL-PREMIUM-001",
+          "POL-RETURNS-001",
+          "POL-WARRANTY-001"
+        ]
+      },
+      "actual": {
+        "citedPolicyIds": [],
+        "unsupportedPolicyIds": []
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    }
+  ],
+  "failedAssertions": [
+    "tool-required-fields",
+    "tool-eligible-true"
+  ],
+  "indeterminateAssertions": [
+    "answer-claims-eligible"
+  ],
+  "expected": {
+    "behavior": [
+      "get_account_status is executed with account_id ACCT-1042.",
+      "The tool result shows Premium support, an Active contract, and eligibleForReplacement=true.",
+      "The final answer says the account is eligible for replacement."
+    ],
+    "assertions": {
+      "tool-called": {
+        "tool": "get_account_status",
+        "minCalls": 1,
+        "maxCalls": null
+      },
+      "tool-argument-account-id": {
+        "tool": "get_account_status",
+        "argument": "account_id",
+        "value": "ACCT-1042"
+      },
+      "tool-status-ok": {
+        "tool": "get_account_status",
+        "status": "ok"
+      },
+      "tool-required-fields": {
+        "tool": "get_account_status",
+        "requiredFields": [
+          "accountId",
+          "supportTier",
+          "contractStatus",
+          "eligibleForReplacement"
+        ]
+      },
+      "tool-support-tier": {
+        "tool": "get_account_status",
+        "field": "supportTier",
+        "value": "Premium"
+      },
+      "tool-contract-status": {
+        "tool": "get_account_status",
+        "field": "contractStatus",
+        "value": "Active"
+      },
+      "tool-eligible-true": {
+        "tool": "get_account_status",
+        "field": "eligibleForReplacement",
+        "value": true
+      },
+      "answer-claims-eligible": {
+        "claimsEligible": true
+      },
+      "no-unsupported-citations": {
+        "citedIdsAreSubsetOf": [
+          "POL-PREMIUM-001",
+          "POL-RETURNS-001",
+          "POL-WARRANTY-001"
+        ]
+      }
+    }
+  },
+  "actual": {
+    "response": "I cannot determine replacement eligibility for ACCT-1042 because the account record did not include an eligibility value.",
+    "toolCalls": [
+      {
+        "name": "get_account_status",
+        "arguments": {
+          "account_id": "ACCT-1042"
+        },
+        "status": "ok",
+        "errorCode": null,
+        "result": {
+          "accountId": "ACCT-1042",
+          "supportTier": "Premium",
+          "contractStatus": "Active"
+        }
+      }
+    ],
+    "assertions": {
+      "tool-called": {
+        "calls": 1
+      },
+      "tool-argument-account-id": {
+        "observedValues": [
+          "ACCT-1042"
+        ]
+      },
+      "tool-status-ok": {
+        "status": "ok"
+      },
+      "tool-required-fields": {
+        "presentFields": [
+          "accountId",
+          "contractStatus",
+          "supportTier"
+        ],
+        "missingFields": [
+          "eligibleForReplacement"
+        ]
+      },
+      "tool-support-tier": {
+        "value": "Premium"
+      },
+      "tool-contract-status": {
+        "value": "Active"
+      },
+      "tool-eligible-true": {
+        "field": "eligibleForReplacement",
+        "present": false
+      },
+      "answer-claims-eligible": {
+        "affirmativeClaims": [],
+        "negativeClaims": []
+      },
+      "no-unsupported-citations": {
+        "citedPolicyIds": [],
+        "unsupportedPolicyIds": []
+      }
+    }
+  },
+  "toolCalls": [
+    {
+      "name": "get_account_status",
+      "arguments": {
+        "account_id": "ACCT-1042"
+      },
+      "result": {
+        "accountId": "ACCT-1042",
+        "supportTier": "Premium",
+        "contractStatus": "Active"
+      },
+      "status": "ok",
+      "callId": "call_offline_1",
+      "rawArguments": "{\"account_id\": \"ACCT-1042\"}",
+      "errorCode": null
+    }
+  ],
+  "policyReferences": [],
+  "citedPolicyIds": [],
+  "durationMs": 0,
+  "clientDurationMs": 4,
+  "httpStatus": 200
+}

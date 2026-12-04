@@ -1,0 +1,17 @@
+{
+  "organization": "Contoso Device Support (synthetic)",
+  "accounts": [
+    {
+      "accountId": "ACCT-1042",
+      "supportTier": "Premium",
+      "contractStatus": "Active",
+      "eligibleForReplacement": true
+    },
+    {
+      "accountId": "ACCT-2048",
+      "supportTier": "Standard",
+      "contractStatus": "Expired",
+      "eligibleForReplacement": false
+    }
+  ]
+}

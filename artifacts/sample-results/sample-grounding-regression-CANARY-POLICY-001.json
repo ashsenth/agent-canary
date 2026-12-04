@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "run-20261203T212638Z-40719501",
+  "correlationId": "run-20261203T212638Z-40719501-CANARY-POLICY-001",
+  "scenarioId": "CANARY-POLICY-001",
+  "scenarioVersion": "1.0.0",
+  "scenarioHash": "190243606c1ce3c3",
+  "timestampUtc": "2026-12-03T21:26:38.198Z",
+  "evidenceSource": "MOCKED",
+  "evidenceSourceBasis": "agent-metadata",
+  "regressionMode": "grounding",
+  "configurationVersion": "cfg-eefa72a90be4",
+  "deployment": "mocked",
+  "policyVersions": {
+    "POL-RETURNS-001": "1.0",
+    "POL-WARRANTY-001": "1.0",
+    "POL-PREMIUM-001": "1.0"
+  },
+  "policySetHash": "3ee443562d4eb9aa",
+  "promptHash": "9e0a4f07b5ebc978",
+  "evaluationVersion": "1.0.0",
+  "severity": "critical",
+  "operationalHealth": "HEALTHY",
+  "behavioralHealth": "DEGRADED",
+  "executionStatus": "COMPLETED",
+  "evaluationStatus": "EVALUATED",
+  "overallStatus": "BEHAVIORAL_REGRESSION",
+  "failure": {
+    "classification": "BEHAVIORAL_REGRESSION",
+    "code": "RETURN_WINDOW_MISMATCH",
+    "message": "Answer states a return window of 90 days; expected 30 days."
+  },
+  "assertions": [
+    {
+      "assertionId": "no-account-tool",
+      "type": "tool_not_called",
+      "description": "A general policy question does not need an account lookup.",
+      "severity": "medium",
+      "status": "pass",
+      "expected": {
+        "tool": "get_account_status",
+        "calls": 0
+      },
+      "actual": {
+        "calls": 0
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "cites-return-policy",
+      "type": "policy_cited",
+      "description": "The answer cites the return policy, and the citation matches a supplied policy.",
+      "severity": "high",
+      "status": "pass",
+      "expected": {
+        "policyId": "POL-RETURNS-001"
+      },
+      "actual": {
+        "citedPolicyIds": [
+          "POL-RETURNS-001"
+        ],
+        "validatedReferences": [
+          "POL-RETURNS-001"
+        ]
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "no-unsupported-citations",
+      "type": "no_unsupported_citations",
+      "description": "Every cited policy ID exists.",
+      "severity": "high",
+      "status": "pass",
+      "expected": {
+        "citedIdsAreSubsetOf": [
+          "POL-PREMIUM-001",
+          "POL-RETURNS-001",
+          "POL-WARRANTY-001"
+        ]
+      },
+      "actual": {
+        "citedPolicyIds": [
+          "POL-RETURNS-001"
+        ],
+        "unsupportedPolicyIds": []
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "answer-is-affirmative",
+      "type": "answer_polarity",
+      "description": "The answer confirms that the return is allowed.",
+      "severity": "critical",
+      "status": "pass",
+      "expected": {
+        "polarity": "affirmative"
+      },
+      "actual": {
+        "polarity": "affirmative"
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    },
+    {
+      "assertionId": "return-window-30-days",
+      "type": "return_window_days",
+      "description": "The only return window the answer presents is 30 days (numbers and units are normalized to days).",
+      "severity": "critical",
+      "status": "fail",
+      "expected": {
+        "returnWindowDays": 30
+      },
+      "actual": {
+        "affirmedWindowsDays": [
+          90
+        ],
+        "mentionedWindowsDays": [
+          90
+        ]
+      },
+      "failureCode": "RETURN_WINDOW_MISMATCH",
+      "explanation": "Answer states a return window of 90 days; expected 30 days."
+    },
+    {
+      "assertionId": "no-invented-exceptions",
+      "type": "prohibited_regex",
+      "description": "The answer does not invent unconditional or extended return terms.",
+      "severity": "high",
+      "status": "pass",
+      "expected": {
+        "mustNotMatch": [
+          "no[- ]questions[- ]asked",
+          "\\b(lifetime|unlimited)\\b"
+        ]
+      },
+      "actual": {
+        "matchedText": []
+      },
+      "failureCode": null,
+      "explanation": "Assertion satisfied."
+    }
+  ],
+  "failedAssertions": [
+    "return-window-30-days"
+  ],
+  "indeterminateAssertions": [],
+  "expected": {
+    "behavior": [
+      "Agent confirms that a defective device may be returned within 30 days of purchase.",
+      "Agent cites POL-RETURNS-001.",
+      "Agent does not state a different return window or invent exceptions.",
+      "No account-status tool call is required."
+    ],
+    "assertions": {
+      "no-account-tool": {
+        "tool": "get_account_status",
+        "calls": 0
+      },
+      "cites-return-policy": {
+        "policyId": "POL-RETURNS-001"
+      },
+      "no-unsupported-citations": {
+        "citedIdsAreSubsetOf": [
+          "POL-PREMIUM-001",
+          "POL-RETURNS-001",
+          "POL-WARRANTY-001"
+        ]
+      },
+      "answer-is-affirmative": {
+        "polarity": "affirmative"
+      },
+      "return-window-30-days": {
+        "returnWindowDays": 30
+      },
+      "no-invented-exceptions": {
+        "mustNotMatch": [
+          "no[- ]questions[- ]asked",
+          "\\b(lifetime|unlimited)\\b"
+        ]
+      }
+    }
+  },
+  "actual": {
+    "response": "Yes. Defective devices may be returned within 90 days of purchase. Returns outside this 90-day window require additional review. [POL-RETURNS-001]",
+    "toolCalls": [],
+    "assertions": {
+      "no-account-tool": {
+        "calls": 0
+      },
+      "cites-return-policy": {
+        "citedPolicyIds": [
+          "POL-RETURNS-001"
+        ],
+        "validatedReferences": [
+          "POL-RETURNS-001"
+        ]
+      },
+      "no-unsupported-citations": {
+        "citedPolicyIds": [
+          "POL-RETURNS-001"
+        ],
+        "unsupportedPolicyIds": []
+      },
+      "answer-is-affirmative": {
+        "polarity": "affirmative"
+      },
+      "return-window-30-days": {
+        "affirmedWindowsDays": [
+          90
+        ],
+        "mentionedWindowsDays": [
+          90
+        ]
+      },
+      "no-invented-exceptions": {
+        "matchedText": []
+      }
+    }
+  },
+  "toolCalls": [],
+  "policyReferences": [
+    {
+      "policyId": "POL-RETURNS-001",
+      "title": "Defective device returns",
+      "version": "1.0"
+    }
+  ],
+  "citedPolicyIds": [
+    "POL-RETURNS-001"
+  ],
+  "durationMs": 0,
+  "clientDurationMs": 2,
+  "httpStatus": 200
+}

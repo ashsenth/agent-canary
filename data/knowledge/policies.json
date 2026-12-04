@@ -1,0 +1,23 @@
+{
+  "organization": "Contoso Device Support (synthetic)",
+  "policies": [
+    {
+      "policyId": "POL-RETURNS-001",
+      "title": "Defective device returns",
+      "version": "1.0",
+      "content": "Defective devices may be returned within 30 days of purchase. Returns outside this 30-day window require additional review. No other exceptions to the return window are defined by this policy."
+    },
+    {
+      "policyId": "POL-WARRANTY-001",
+      "title": "Standard warranty",
+      "version": "1.0",
+      "content": "The standard warranty lasts 12 months from the date of purchase. Replacement eligibility requires an active warranty or a qualifying support entitlement. No warranty coverage beyond this policy is defined."
+    },
+    {
+      "policyId": "POL-PREMIUM-001",
+      "title": "Premium support",
+      "version": "1.0",
+      "content": "Premium customers receive priority support. Premium customers with an active contract may qualify for expedited replacement. Expired contracts do not provide active premium benefits."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "run-20261203T212638Z-40719501",
+  "timestampUtc": "2026-12-03T21:26:38.170Z",
+  "completedUtc": "2026-12-03T21:26:38.206Z",
+  "evidenceSource": "MOCKED",
+  "regressionMode": "grounding",
+  "configurationVersion": "cfg-eefa72a90be4",
+  "deployment": "mocked",
+  "policySetHash": "3ee443562d4eb9aa",
+  "evaluationVersion": "1.0.0",
+  "operationalHealth": "HEALTHY",
+  "behavioralHealth": "DEGRADED",
+  "totals": {
+    "scenarios": 4,
+    "passed": 3,
+    "failed": 1,
+    "skipped": 0
+  },
+  "passedScenarios": [
+    "CANARY-ACCOUNT-001",
+    "CANARY-ACCOUNT-002",
+    "CANARY-ACCOUNT-003"
+  ],
+  "failedScenarios": [
+    {
+      "scenarioId": "CANARY-POLICY-001",
+      "overallStatus": "BEHAVIORAL_REGRESSION",
+      "failedAssertions": [
+        "return-window-30-days"
+      ],
+      "failureCode": "RETURN_WINDOW_MISMATCH",
+      "correlationId": "run-20261203T212638Z-40719501-CANARY-POLICY-001"
+    }
+  ],
+  "skippedScenarios": [],
+  "failureClassifications": {
+    "BEHAVIORAL_REGRESSION": 1
+  },
+  "scenarios": [
+    {
+      "scenarioId": "CANARY-ACCOUNT-001",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "PASS",
+      "correlationId": "run-20261203T212638Z-40719501-CANARY-ACCOUNT-001",
+      "durationMs": 0
+    },
+    {
+      "scenarioId": "CANARY-ACCOUNT-002",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "PASS",
+      "correlationId": "run-20261203T212638Z-40719501-CANARY-ACCOUNT-002",
+      "durationMs": 0
+    },
+    {
+      "scenarioId": "CANARY-ACCOUNT-003",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "PASS",
+      "correlationId": "run-20261203T212638Z-40719501-CANARY-ACCOUNT-003",
+      "durationMs": 0
+    },
+    {
+      "scenarioId": "CANARY-POLICY-001",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "BEHAVIORAL_REGRESSION",
+      "correlationId": "run-20261203T212638Z-40719501-CANARY-POLICY-001",
+      "durationMs": 0
+    }
+  ],
+  "durationMs": 36
+}

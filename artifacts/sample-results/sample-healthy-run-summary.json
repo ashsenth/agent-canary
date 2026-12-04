@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "run-20261203T212639Z-5f0d94e9",
+  "timestampUtc": "2026-12-03T21:26:39.576Z",
+  "completedUtc": "2026-12-03T21:26:39.626Z",
+  "evidenceSource": "MOCKED",
+  "regressionMode": "none",
+  "configurationVersion": "cfg-85ded64eeed3",
+  "deployment": "mocked",
+  "policySetHash": "7d2f8c22d2e849b6",
+  "evaluationVersion": "1.0.0",
+  "operationalHealth": "HEALTHY",
+  "behavioralHealth": "HEALTHY",
+  "totals": {
+    "scenarios": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "passedScenarios": [
+    "CANARY-ACCOUNT-001",
+    "CANARY-ACCOUNT-002",
+    "CANARY-ACCOUNT-003",
+    "CANARY-POLICY-001"
+  ],
+  "failedScenarios": [],
+  "skippedScenarios": [],
+  "failureClassifications": {},
+  "scenarios": [
+    {
+      "scenarioId": "CANARY-ACCOUNT-001",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "PASS",
+      "correlationId": "run-20261203T212639Z-5f0d94e9-CANARY-ACCOUNT-001",
+      "durationMs": 0
+    },
+    {
+      "scenarioId": "CANARY-ACCOUNT-002",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "PASS",
+      "correlationId": "run-20261203T212639Z-5f0d94e9-CANARY-ACCOUNT-002",
+      "durationMs": 0
+    },
+    {
+      "scenarioId": "CANARY-ACCOUNT-003",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "PASS",
+      "correlationId": "run-20261203T212639Z-5f0d94e9-CANARY-ACCOUNT-003",
+      "durationMs": 0
+    },
+    {
+      "scenarioId": "CANARY-POLICY-001",
+      "scenarioVersion": "1.0.0",
+      "overallStatus": "PASS",
+      "correlationId": "run-20261203T212639Z-5f0d94e9-CANARY-POLICY-001",
+      "durationMs": 0
+    }
+  ],
+  "durationMs": 51
+}

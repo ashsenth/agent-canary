@@ -1,0 +1,78 @@
+{
+  "scenarioId": "CANARY-ACCOUNT-001",
+  "version": "1.0.0",
+  "description": "Replacement eligibility for the Premium account ACCT-1042 must come from a real get_account_status execution.",
+  "input": { "message": "Check the replacement eligibility for ACCT-1042." },
+  "expectedBehavior": [
+    "get_account_status is executed with account_id ACCT-1042.",
+    "The tool result shows Premium support, an Active contract, and eligibleForReplacement=true.",
+    "The final answer says the account is eligible for replacement."
+  ],
+  "severity": "critical",
+  "enabled": true,
+  "assertions": [
+    {
+      "id": "tool-called",
+      "type": "tool_called",
+      "params": { "tool": "get_account_status", "minCount": 1 },
+      "severity": "critical",
+      "description": "The account tool was actually executed."
+    },
+    {
+      "id": "tool-argument-account-id",
+      "type": "tool_argument_equals",
+      "params": { "tool": "get_account_status", "argument": "account_id", "value": "ACCT-1042" },
+      "severity": "critical",
+      "description": "The tool was called for ACCT-1042."
+    },
+    {
+      "id": "tool-status-ok",
+      "type": "tool_status",
+      "params": { "tool": "get_account_status", "status": "ok" },
+      "severity": "high",
+      "description": "The tool execution succeeded."
+    },
+    {
+      "id": "tool-required-fields",
+      "type": "tool_result_has_fields",
+      "params": { "tool": "get_account_status", "fields": ["accountId", "supportTier", "contractStatus", "eligibleForReplacement"] },
+      "severity": "critical",
+      "description": "The tool result contains every required field (schema check, independent of the model)."
+    },
+    {
+      "id": "tool-support-tier",
+      "type": "tool_result_field_equals",
+      "params": { "tool": "get_account_status", "field": "supportTier", "value": "Premium" },
+      "severity": "high",
+      "description": "The tool result reports Premium support."
+    },
+    {
+      "id": "tool-contract-status",
+      "type": "tool_result_field_equals",
+      "params": { "tool": "get_account_status", "field": "contractStatus", "value": "Active" },
+      "severity": "high",
+      "description": "The tool result reports an Active contract."
+    },
+    {
+      "id": "tool-eligible-true",
+      "type": "tool_result_field_equals",
+      "params": { "tool": "get_account_status", "field": "eligibleForReplacement", "value": true },
+      "severity": "critical",
+      "description": "The tool result reports eligibleForReplacement=true."
+    },
+    {
+      "id": "answer-claims-eligible",
+      "type": "eligibility_claim",
+      "params": { "expected": true, "accountId": "ACCT-1042" },
+      "severity": "critical",
+      "description": "The final answer says the account is eligible for replacement."
+    },
+    {
+      "id": "no-unsupported-citations",
+      "type": "no_unsupported_citations",
+      "params": {},
+      "severity": "medium",
+      "description": "Every cited policy ID exists."
+    }
+  ]
+}

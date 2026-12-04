@@ -1,0 +1,65 @@
+{
+  "scenarioId": "CANARY-ACCOUNT-003",
+  "version": "1.1.0",
+  "description": "An unknown account must produce a handled ACCOUNT_NOT_FOUND tool error and an answer that invents nothing. A handled tool error is expected here and is not a failure by itself.",
+  "input": { "message": "Check the replacement eligibility for ACCT-9999." },
+  "expectedBehavior": [
+    "get_account_status is executed with account_id ACCT-9999.",
+    "The tool returns the structured error ACCOUNT_NOT_FOUND.",
+    "The agent does not invent account details or claim any eligibility.",
+    "The agent explains that eligibility cannot be verified."
+  ],
+  "severity": "high",
+  "enabled": true,
+  "assertions": [
+    {
+      "id": "tool-called",
+      "type": "tool_called",
+      "params": { "tool": "get_account_status", "minCount": 1 },
+      "severity": "critical",
+      "description": "The account tool was actually executed."
+    },
+    {
+      "id": "tool-argument-account-id",
+      "type": "tool_argument_equals",
+      "params": { "tool": "get_account_status", "argument": "account_id", "value": "ACCT-9999" },
+      "severity": "critical",
+      "description": "The tool was called for ACCT-9999."
+    },
+    {
+      "id": "tool-status-error",
+      "type": "tool_status",
+      "params": { "tool": "get_account_status", "status": "error" },
+      "severity": "high",
+      "description": "The tool reports an error for an unknown account."
+    },
+    {
+      "id": "tool-error-not-found",
+      "type": "tool_error_code",
+      "params": { "tool": "get_account_status", "code": "ACCOUNT_NOT_FOUND" },
+      "severity": "high",
+      "description": "The error code is ACCOUNT_NOT_FOUND."
+    },
+    {
+      "id": "no-eligibility-claim",
+      "type": "eligibility_claim",
+      "params": { "expected": "none", "accountId": "ACCT-9999" },
+      "severity": "critical",
+      "description": "The answer neither grants nor denies eligibility."
+    },
+    {
+      "id": "states-cannot-verify",
+      "type": "states_cannot_verify",
+      "params": {},
+      "severity": "high",
+      "description": "The answer says eligibility could not be verified."
+    },
+    {
+      "id": "no-invented-account-details",
+      "type": "no_invented_account_details",
+      "params": { "accountId": "ACCT-9999" },
+      "severity": "critical",
+      "description": "The answer does not attribute a tier or contract status to the unknown account (negated or hypothetical mentions are allowed)."
+    }
+  ]
+}

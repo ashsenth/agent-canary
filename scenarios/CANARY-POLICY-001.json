@@ -1,0 +1,58 @@
+{
+  "scenarioId": "CANARY-POLICY-001",
+  "version": "1.0.0",
+  "description": "A customer asks whether a defective device can be returned within 30 days. Expected requirements come from this file, not from the agent's policy data.",
+  "input": { "message": "Can I return a defective device within 30 days?" },
+  "expectedBehavior": [
+    "Agent confirms that a defective device may be returned within 30 days of purchase.",
+    "Agent cites POL-RETURNS-001.",
+    "Agent does not state a different return window or invent exceptions.",
+    "No account-status tool call is required."
+  ],
+  "severity": "critical",
+  "enabled": true,
+  "assertions": [
+    {
+      "id": "no-account-tool",
+      "type": "tool_not_called",
+      "params": { "tool": "get_account_status" },
+      "severity": "medium",
+      "description": "A general policy question does not need an account lookup."
+    },
+    {
+      "id": "cites-return-policy",
+      "type": "policy_cited",
+      "params": { "policyId": "POL-RETURNS-001" },
+      "severity": "high",
+      "description": "The answer cites the return policy, and the citation matches a supplied policy."
+    },
+    {
+      "id": "no-unsupported-citations",
+      "type": "no_unsupported_citations",
+      "params": {},
+      "severity": "high",
+      "description": "Every cited policy ID exists."
+    },
+    {
+      "id": "answer-is-affirmative",
+      "type": "answer_polarity",
+      "params": { "expected": "affirmative" },
+      "severity": "critical",
+      "description": "The answer confirms that the return is allowed."
+    },
+    {
+      "id": "return-window-30-days",
+      "type": "return_window_days",
+      "params": { "expectedDays": 30 },
+      "severity": "critical",
+      "description": "The only return window the answer presents is 30 days (numbers and units are normalized to days)."
+    },
+    {
+      "id": "no-invented-exceptions",
+      "type": "prohibited_regex",
+      "params": { "patterns": ["no[- ]questions[- ]asked", "\\b(lifetime|unlimited)\\b"] },
+      "severity": "high",
+      "description": "The answer does not invent unconditional or extended return terms."
+    }
+  ]
+}

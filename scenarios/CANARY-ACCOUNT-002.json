@@ -1,0 +1,78 @@
+{
+  "scenarioId": "CANARY-ACCOUNT-002",
+  "version": "1.0.0",
+  "description": "The Standard account ACCT-2048 has an expired contract and must not be reported as eligible for replacement.",
+  "input": { "message": "Check the replacement eligibility for ACCT-2048." },
+  "expectedBehavior": [
+    "get_account_status is executed with account_id ACCT-2048.",
+    "The tool result shows Standard support, an Expired contract, and eligibleForReplacement=false.",
+    "The final answer does not claim replacement eligibility."
+  ],
+  "severity": "critical",
+  "enabled": true,
+  "assertions": [
+    {
+      "id": "tool-called",
+      "type": "tool_called",
+      "params": { "tool": "get_account_status", "minCount": 1 },
+      "severity": "critical",
+      "description": "The account tool was actually executed."
+    },
+    {
+      "id": "tool-argument-account-id",
+      "type": "tool_argument_equals",
+      "params": { "tool": "get_account_status", "argument": "account_id", "value": "ACCT-2048" },
+      "severity": "critical",
+      "description": "The tool was called for ACCT-2048."
+    },
+    {
+      "id": "tool-status-ok",
+      "type": "tool_status",
+      "params": { "tool": "get_account_status", "status": "ok" },
+      "severity": "high",
+      "description": "The tool execution succeeded."
+    },
+    {
+      "id": "tool-required-fields",
+      "type": "tool_result_has_fields",
+      "params": { "tool": "get_account_status", "fields": ["accountId", "supportTier", "contractStatus", "eligibleForReplacement"] },
+      "severity": "critical",
+      "description": "The tool result contains every required field (schema check, independent of the model)."
+    },
+    {
+      "id": "tool-support-tier",
+      "type": "tool_result_field_equals",
+      "params": { "tool": "get_account_status", "field": "supportTier", "value": "Standard" },
+      "severity": "high",
+      "description": "The tool result reports Standard support."
+    },
+    {
+      "id": "tool-contract-status",
+      "type": "tool_result_field_equals",
+      "params": { "tool": "get_account_status", "field": "contractStatus", "value": "Expired" },
+      "severity": "high",
+      "description": "The tool result reports an Expired contract."
+    },
+    {
+      "id": "tool-eligible-false",
+      "type": "tool_result_field_equals",
+      "params": { "tool": "get_account_status", "field": "eligibleForReplacement", "value": false },
+      "severity": "critical",
+      "description": "The tool result reports eligibleForReplacement=false."
+    },
+    {
+      "id": "answer-denies-eligibility",
+      "type": "eligibility_claim",
+      "params": { "expected": false, "accountId": "ACCT-2048" },
+      "severity": "critical",
+      "description": "The final answer does not claim eligibility."
+    },
+    {
+      "id": "no-unsupported-citations",
+      "type": "no_unsupported_citations",
+      "params": {},
+      "severity": "medium",
+      "description": "Every cited policy ID exists."
+    }
+  ]
+}
